@@ -1,0 +1,68 @@
+[gd_scene load_steps=4 format=3 uid="uid://5ass40x82kfc"]
+
+[ext_resource type="Script" path="res://internal_themes/Ringing/song_list_item/song_list_item.gd" id="1_h0dti"]
+[ext_resource type="Texture2D" uid="uid://c7chqmum3whu7" path="res://assets/music.svg" id="3_do6r7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yfrft"]
+border_width_bottom = 1
+border_color = Color(0.596078, 0.419608, 0.607843, 1)
+
+[node name="SongListItem" type="MarginContainer"]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("1_h0dti")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_right = 2
+
+[node name="ButtonSeparator" type="HSeparator" parent="MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 0
+theme_override_styles/separator = SubResource("StyleBoxFlat_yfrft")
+
+[node name="SongButtonContainer" type="MarginContainer" parent="."]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SongButtonContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="SongButtonContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 4
+
+[node name="TextureRect" type="TextureRect" parent="SongButtonContainer/HBoxContainer/MarginContainer"]
+modulate = Color(0.00392157, 0.12549, 0.305882, 1)
+layout_mode = 2
+texture = ExtResource("3_do6r7")
+expand_mode = 3
+
+[node name="SongName" type="Label" parent="SongButtonContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.00392157, 0.12549, 0.305882, 1)
+text_overrun_behavior = 3
+
+[node name="Duration" type="Label" parent="SongButtonContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0.972549, 0.333333, 0.145098, 1)
+text = "00:00"

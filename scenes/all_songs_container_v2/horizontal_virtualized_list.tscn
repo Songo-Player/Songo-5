@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://utilities/horizontal_virtualized_list.gd" id="1_hvl"]
+
+[node name="HorizontalVirtualizedList" type="ScrollContainer" node_paths=PackedStringArray("hbox")]
+clip_contents = false
+size_flags_horizontal = 3
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 2
+vertical_scroll_mode = 0
+script = ExtResource("1_hvl")
+hbox = NodePath("Row/ListSectionMargin/ListBackgroundPanel/ListSectionInnerMargin/Items")
+focus_first_item = false
+
+[node name="Row" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ListSectionMargin" type="MarginContainer" parent="Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_type_variation = &"ListSectionMargin"
+
+[node name="ListBackgroundPanel" type="PanelContainer" parent="Row/ListSectionMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_type_variation = &"ListPanelContainer"
+
+[node name="ListSectionInnerMargin" type="MarginContainer" parent="Row/ListSectionMargin/ListBackgroundPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ListSectionInnerMargin"
+
+[node name="Items" type="HBoxContainer" parent="Row/ListSectionMargin/ListBackgroundPanel/ListSectionInnerMargin"]
+layout_mode = 2
+size_flags_vertical = 3

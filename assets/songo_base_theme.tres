@@ -189,9 +189,6 @@ expand_margin_right = 2.0
 
 [resource]
 Button/fonts/font = ExtResource("2_noto")
-CollectionOptions/constants/list_bottom_fade = 16
-CollectionOptions/constants/list_top_fade = 0
-CollectionOptions/constants/vertical_layout = 0
 ItemList/fonts/font = ExtResource("2_noto")
 Label/fonts/font = ExtResource("2_noto")
 ListButton/base_type = &"Button"

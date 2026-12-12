@@ -1,14 +1,14 @@
 extends MarginContainer
 
 var index
-const DEFAULT_SCENE_PATH = "res://internal_themes/SongoClassic/collection_button/collection_button.tscn"
 var content_component = null
 var _content_container = null
 
-# Theme collection_button scenes hold one "*ButtonContainer" per record type.
-# Each row only ever shows one, so we build a stripped copy of the scene per
-# type once and instantiate that instead of the full scene for every row.
-# Theme scripts must not reference another type's container nodes.
+# An Unknown List item (plugin lists and the like) holds one "*ButtonContainer"
+# per record type. Each row only ever shows one, so a stripped copy of the
+# scene per type is built once and instantiated instead of the full scene for
+# every row; its script must not reference another type's container nodes.
+# Other lists' items have only their own container, which is kept.
 static var _variant_cache = {}  # "scene_path::container" -> PackedScene
 
 static func _container_for(record) -> String:
@@ -18,10 +18,10 @@ static func _container_for(record) -> String:
 	if record is M3uCollection: return "PlaylistButtonContainer"
 	return ""  # e.g. SettingRecord, which uses none of them
 
-static func _get_variant(scene_path: String, keep_container: String) -> PackedScene:
-	var key = "%s::%s" % [scene_path, keep_container]
+static func _get_variant(scene: PackedScene, keep_container: String) -> PackedScene:
+	var key = "%s::%s" % [scene.resource_path, keep_container]
 	if _variant_cache.has(key): return _variant_cache[key]
-	var root = load(scene_path).instantiate()
+	var root = scene.instantiate()
 	for child in root.get_children():
 		if child.name.ends_with("ButtonContainer") and child.name != keep_container:
 			root.remove_child(child)
@@ -35,8 +35,16 @@ static func _get_variant(scene_path: String, keep_container: String) -> PackedSc
 func _ready():
 	pass
 
+# The list this row is in (CollectionSettings.LISTS), from the page showing it.
+func _collection_list() -> String:
+	var node := get_parent()
+	while node:
+		if "collection_list" in node:
+			return node.collection_list
+		node = node.get_parent()
+	return CollectionSettings.list_for_type(CollectionHelper.collection_type)
+
 func setup_last_item():
-	# RYETODO: This needs to be fixed for themes
 	if content_component && "setup_last_item" in content_component:
 		content_component.setup_last_item()
 		
@@ -51,21 +59,20 @@ func setup(record, index_arg):
 		content_component.free()
 		content_component = null
 	if content_component == null:
-		var scene_path = ThemeManager.get_scene_path('collection_button')
-		if not scene_path:
-			scene_path = DEFAULT_SCENE_PATH
-
-		content_component = _get_variant(scene_path, container).instantiate()
+		# The list's item: the theme's, or Songo Classic's (see ThemeManager.load_component)
+		var scene := ThemeManager.load_component(_collection_list() + "_item")
+		content_component = _get_variant(scene, container).instantiate()
 		_content_container = container
 		add_child(content_component)
 		#await get_tree().process_frame
-	if record is TagLibMusicRecord:
+	# A list's own item scene only has the setup for the records that list shows.
+	if record is TagLibMusicRecord and content_component.has_method("setup_music_record"):
 		content_component.setup_music_record(record)
-	if record is TagLibAlbumRecord:
+	if record is TagLibAlbumRecord and content_component.has_method("setup_album_record"):
 		content_component.setup_album_record(record)
-	if record is TagLibArtistRecord:
+	if record is TagLibArtistRecord and content_component.has_method("setup_artist_record"):
 		content_component.setup_artist_record(record)
-	if record is M3uCollection:
+	if record is M3uCollection and content_component.has_method("setup_playlist_record"):
 		content_component.setup_playlist_record(record)
 		if record.has_method("get_list_summary"):
 			_override_playlist_summary(record.get_list_summary())

@@ -163,7 +163,7 @@ func _on_reset_to_defaults_button_pressed() -> void:
 	songo_settings.render_lyrics = true
 	songo_settings.song_sleep_timer_index = 3
 	songo_settings.song_sleep_type = 0
-	songo_settings.target_fps_index = 2
+	songo_settings.target_fps_index = 1
 	songo_settings.save()
 	Engine.max_fps = songo_settings.target_fps
 	songo_settings.song_sleep_timer_changed.emit()

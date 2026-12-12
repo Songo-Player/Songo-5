@@ -1,0 +1,101 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://internal_themes/Sakura/song_list_shuffle_button/song_list_shuffle_button.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/shuffle.svg" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/XboxSeriesX_X.png" id="3_glyph"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_clx3v"]
+bg_color = Color(0, 0, 0, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.333333, 0.356863, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52jut"]
+content_margin_left = 20.0
+bg_color = Color(1, 1, 1, 0.196078)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 2.0
+expand_margin_right = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3al5s"]
+content_margin_left = 4.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0, 0, 0, 0)
+
+[node name="SongListShuffleButton" type="MarginContainer"]
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 6
+script = ExtResource("1_script")
+
+[node name="ListPanelContainer" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_clx3v")
+
+[node name="ListSectionInnerMargin" type="MarginContainer" parent="ListPanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 4
+
+[node name="ListButtonOuterMargin" type="MarginContainer" parent="ListPanelContainer/ListSectionInnerMargin"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_right = 6
+
+[node name="ShuffleButton" type="Button" parent="ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/focus = SubResource("StyleBoxFlat_52jut")
+theme_override_styles/normal = SubResource("StyleBoxFlat_3al5s")
+
+[node name="MarginContainer" type="MarginContainer" parent="ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ShuffleIcon" type="TextureRect" parent="ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_icon")
+expand_mode = 3
+
+[node name="ShuffleText1" type="Label" parent="ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Shuffle Play (or press"
+
+[node name="TextureRect2" type="TextureRect" parent="ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/MarginContainer/HBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_glyph")
+expand_mode = 3
+
+[node name="ShuffleText2" type="Label" parent="ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "from anywhere)"
+text_overrun_behavior = 3

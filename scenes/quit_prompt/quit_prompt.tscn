@@ -1,0 +1,108 @@
+[gd_scene load_steps=5 format=3 uid="uid://bkcfavpjjhjae"]
+
+[ext_resource type="Script" path="res://scenes/quit_prompt/quit_prompt.gd" id="1_qp0gd"]
+[ext_resource type="PackedScene" uid="uid://0m5yrmj03xdi" path="res://scenes/settings_container/settings_button.tscn" id="2_qp1bt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qp0pn"]
+bg_color = Color(0.129412, 0.129412, 0.129412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qp1fc"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 0.196078)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="QuitPrompt" type="PanelContainer"]
+z_index = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -88.5
+offset_right = 180.0
+offset_bottom = 88.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_qp0pn")
+script = ExtResource("1_qp0gd")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PromptLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(268, 0)
+layout_mode = 2
+text = "Do you want to quit with music continuing to play in the background?"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DontAskAgain" type="CheckBox" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Buttons/YesButton")
+focus_next = NodePath("../Buttons/YesButton")
+focus_previous = NodePath("../Buttons/NoButton")
+theme_override_colors/font_focus_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_qp1fc")
+text = "Don't ask me again"
+
+[node name="Buttons" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="YesButton" parent="MarginContainer/VBoxContainer/Buttons" instance=ExtResource("2_qp1bt")]
+unique_name_in_owner = true
+process_mode = 0
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../DontAskAgain")
+focus_neighbor_right = NodePath("../NoButton")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../NoButton")
+focus_previous = NodePath("../../DontAskAgain")
+text = "Yes"
+
+[node name="NoButton" parent="MarginContainer/VBoxContainer/Buttons" instance=ExtResource("2_qp1bt")]
+unique_name_in_owner = true
+process_mode = 0
+layout_mode = 2
+focus_neighbor_left = NodePath("../YesButton")
+focus_neighbor_top = NodePath("../../DontAskAgain")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../../DontAskAgain")
+focus_previous = NodePath("../YesButton")
+text = "No"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Buttons/YesButton" to="." method="_on_yes_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Buttons/NoButton" to="." method="_on_no_button_pressed"]

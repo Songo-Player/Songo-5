@@ -3,7 +3,8 @@ class_name BallLineMusicVisualizer
 
 const BallTexture = preload("res://internal_themes/Ringing/assets/ball_texture.gd")
 
-# Column layout
+# Column layout; horizontal makes it a row, scrolling left instead of up
+@export var horizontal := false
 @export var ball_radius := 6.0
 @export var ball_spacing := 24.0 # distance between dots, in pixels
 @export var ball_color := Color("93c572")
@@ -12,7 +13,7 @@ const BallTexture = preload("res://internal_themes/Ringing/assets/ball_texture.g
 @export var total_ranges := 1
 @export var range_index := 0 # 0-based index
 
-# Scroll speed range (pixels/sec, upward)
+# Scroll speed range (pixels/sec, upward, or leftward for a row)
 @export var min_speed := 20.0
 @export var max_speed := 200.0
 
@@ -74,14 +75,22 @@ func _process(delta: float) -> void:
 	# Dots repeat every ball_spacing, so wrapping there loops seamlessly forever
 	offset = fposmod(offset + speed * delta, ball_spacing)
 	if DeviceOS.sleeping == false:
-		_column.position.y = -offset
+		if horizontal:
+			_column.position.x = -offset
+		else:
+			_column.position.y = -offset
 
 func _draw_column() -> void:
 	var size = get_parent().size
 	var center = size * 0.5
-	# One spacing of extra dots at the bottom, for the column to scroll up into
-	var ball_count = int(ceil(size.y / ball_spacing)) + 3
-	var first_y = fposmod(center.y, ball_spacing) - ball_spacing
+	# Along the line (y for a column, x for a row) and across it
+	var length: float = size.x if horizontal else size.y
+	var middle: float = center.x if horizontal else center.y
+	var across: float = center.y if horizontal else center.x
+	# One spacing of extra dots at the end, for the line to scroll into
+	var ball_count = int(ceil(length / ball_spacing)) + 3
+	var first = fposmod(middle, ball_spacing) - ball_spacing
 	for i in range(ball_count):
-		var pos = Vector2(center.x, first_y + i * ball_spacing)
+		var along = first + i * ball_spacing
+		var pos = Vector2(along, across) if horizontal else Vector2(across, along)
 		BallTexture.draw(_column, pos, ball_radius, ball_color)

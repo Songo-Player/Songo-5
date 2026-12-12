@@ -68,7 +68,7 @@ func _ready() -> void:
 
 	harness = SongoPlayerHarness.new()
 	# The daemon goes when Songo does, crashes and editor stops included,
-	# unless Quit with Music tells it to stay (keep_playing_after_exit)
+	# unless quitting with music tells it to stay (keep_playing_after_exit)
 	harness.daemon_exits_with_app = true
 	# Silent playback for debugging, eg: SONGO_AUDIO_BACKEND=null
 	harness.output_backend = OS.get_environment("SONGO_AUDIO_BACKEND")
@@ -250,7 +250,7 @@ func _queue_index_of(index: int, path: String) -> int:
 func _on_harness_state_changed(state: int):
 	if _checking_leftover:
 		_checking_leftover = false
-		# A daemon an earlier Songo left playing (Quit with Music). Carry on with
+		# A daemon an earlier Songo left playing (BG Music on Quit). Carry on with
 		# its queue, or stop it rather than play music Songo doesn't know about.
 		var leftover := state != HARNESS_STATE_STOPPED and played_from_stop and current_song == null
 		var adopted := leftover and _adopt_leftover_queue()
@@ -347,12 +347,12 @@ func set_vol(new_vol: float = 1.0):
 	harness.volume = new_vol
 
 # -------- Background playback ---------- #
-## Whether "Quit with Music" is offered: builds exported with the
+## Whether quitting can leave the music playing (BG Music on Quit): builds exported with the
 ## bg_play_enabled feature (the PortMaster preset), and the editor
 func bg_play_enabled() -> bool:
 	return OS.has_feature("bg_play_enabled") or OS.has_feature("editor")
 
-## "Quit with Music": the queue is already playing in the engine's daemon, so
+## Quitting with music: the queue is already playing in the engine's daemon, so
 ## leaving it playing is just not stopping it, and telling the daemon to stay
 ## once we've gone. Songs that won't open are skipped from here on, since
 ## Songo won't be around to deal with them. False if nothing is playing, or

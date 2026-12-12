@@ -18,6 +18,7 @@ func _ui_settings_refresh():
 	update_stream_buffer_length_ui()
 	update_music_volume_ui()
 	update_playback_blend_ui()
+	update_bg_music_on_quit_ui()
 	update_use_equalizer_ui()
 	update_eq_ui()
 
@@ -37,6 +38,11 @@ func update_stream_buffer_length_ui():
 
 func update_playback_blend_ui():
 	%PlaybackBlendDisplayLabel.text = "%.1fs" % songo_settings.playback_blend_time
+
+func update_bg_music_on_quit_ui():
+	# Only builds that can leave music playing after quitting have the choice
+	%BgMusicOnQuitSettingContainer.visible = SongoPlayer.bg_play_enabled()
+	%BgMusicOnQuitDisplayLabel.text = SongoSettings.BG_MUSIC_ON_QUIT_NAMES[songo_settings.bg_music_on_quit]
 
 func update_use_equalizer_ui():
 	if songo_settings.use_equalizer:
@@ -154,6 +160,17 @@ func _on_playback_blend_up_pressed() -> void:
 	songo_settings.save()
 	update_playback_blend_ui()
 
+func _on_bg_music_on_quit_down_pressed() -> void:
+	_cycle_bg_music_on_quit(-1)
+
+func _on_bg_music_on_quit_up_pressed() -> void:
+	_cycle_bg_music_on_quit(1)
+
+func _cycle_bg_music_on_quit(direction: int) -> void:
+	songo_settings.bg_music_on_quit = wrapi(songo_settings.bg_music_on_quit + direction, 0, SongoSettings.BG_MUSIC_ON_QUIT_NAMES.size()) as SongoSettings.BG_MUSIC_ON_QUIT
+	songo_settings.save()
+	update_bg_music_on_quit_ui()
+
 func _on_eq_band_down_pressed(band_number: int) -> void:
 	_adjust_eq_band(band_number, -1.0)
 
@@ -178,6 +195,7 @@ func _on_reset_to_defaults_button_pressed() -> void:
 	songo_settings.stream_buffer_length = 100
 	songo_settings.playback_blend_time = 4.0
 	songo_settings.use_equalizer = false
+	songo_settings.bg_music_on_quit = SongoSettings.BG_MUSIC_ON_QUIT.ASK
 	songo_settings.equalizer.reset()
 	songo_settings.save()
 	SongoPlayer.apply_equalizer_settings()

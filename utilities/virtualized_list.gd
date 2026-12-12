@@ -113,6 +113,14 @@ func setup(data_items_arg, item_scene_path_arg):
 	)
 	scroll_vertical_custom_step = (item_height*data_items.size())/50.0
 	
+## The list's scrollbar; HorizontalVirtualizedList has the same, so a page can
+## treat either list alike.
+func get_list_scroll_bar() -> ScrollBar:
+	return get_v_scroll_bar()
+
+func scroll_to_start() -> void:
+	scroll_vertical = 0
+
 func _unhandled_input(event: InputEvent) -> void:
 	# DeviceOsStrategy.translate_inputs() synthesizes fresh InputEventAction
 	# press/release pairs every frame while a controller D-pad button is held

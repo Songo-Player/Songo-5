@@ -38,7 +38,7 @@ class MainMenuBuildRequest:
 		focus_action = focus_action_arg
 
 func _ready() -> void:
-	# Music left playing by "Quit with Music" picks up where it was picked from
+	# Music left playing on quit (BG Music on Quit) picks up where it was picked from
 	SongoPlayer.resumed_leftover_playback.connect(func(): queue_source = SavedQueueSource.take())
 
 const MAIN_MENU = "res://scenes/theme_injections/theme_main_menu/theme_main_menu.tscn"
@@ -309,15 +309,34 @@ func main_menu():
 	nav_label = ["Main Menu"]
 	finish_up_nav()
 	
+## Exit, from the main menu or Start+Select. With music playing in a build
+## that can leave it playing, follows SongoSettings.bg_music_on_quit, asking
+## with the quit prompt unless "Don't ask me again" was checked.
 func quit_songo():
-	SfxPlayer.play_accept_sfx()
-	quitting_songo.emit()
-	#UiHelper.darkout.show()
-	#content_body_node.get_node("ExitingOverlay").show()
-	SongoPlayer.save_listens()
-	DeviceOS.release_idle_suppression()
-	await get_tree().create_timer(0.5).timeout
-	get_tree().quit()
+	if UiHelper.quit_prompt.visible: return
+	if not (SongoPlayer.bg_play_enabled() and SongoPlayer.is_playing()):
+		_quit_now()
+		return
+	match songo_settings.bg_music_on_quit:
+		SongoSettings.BG_MUSIC_ON_QUIT.ON:
+			quit_songo_with_music()
+		SongoSettings.BG_MUSIC_ON_QUIT.OFF:
+			_quit_now()
+		_:
+			SfxPlayer.play_accept_sfx()
+			UiHelper.quit_prompt.ask()
+			var answer: Array = await UiHelper.quit_prompt.answered
+			var choice = answer[0]
+			var dont_ask_again: bool = answer[1]
+			if choice == QuitPrompt.Choice.CANCEL:
+				SfxPlayer.play_back_sfx()
+				return
+			var keep_music: bool = choice == QuitPrompt.Choice.KEEP_MUSIC
+			if dont_ask_again:
+				songo_settings.bg_music_on_quit = SongoSettings.BG_MUSIC_ON_QUIT.ON if keep_music else SongoSettings.BG_MUSIC_ON_QUIT.OFF
+				songo_settings.save()
+			if keep_music: quit_songo_with_music()
+			else: _quit_now()
 
 ## Quits and leaves the queue playing in the engine's daemon, which carries
 ## on without Songo. Idle suppression is still turned off as Songo goes.
@@ -327,7 +346,17 @@ func quit_songo_with_music():
 		queue_source.save()
 	else:
 		SavedQueueSource.clear_saved()
-	quit_songo()
+	_quit_now()
+
+func _quit_now():
+	SfxPlayer.play_accept_sfx()
+	quitting_songo.emit()
+	#UiHelper.darkout.show()
+	#content_body_node.get_node("ExitingOverlay").show()
+	SongoPlayer.save_listens()
+	DeviceOS.release_idle_suppression()
+	await get_tree().create_timer(0.5).timeout
+	get_tree().quit()
 
 ##################################
 #           HELPERS              #
@@ -550,7 +579,7 @@ func _discard_nav_history(keep: Node = null) -> void:
 ## list its queue was picked from (queue_source), e.g. Main Menu > Playlists >
 ## playlist > song view. Falls back to the song's album when that list is
 ## unknown or no longer holds the song. Used when there's no saved song view to
-## return to, e.g. after booting into music left playing by "Quit with Music".
+## return to, e.g. after booting into music left playing on quit.
 ## Only the song view is built; every page under it is a build request that
 ## nav_back builds on the way out. The player's queue is left alone.
 func _rebuild_nav_to_playing_song() -> void:
@@ -565,7 +594,8 @@ func _rebuild_nav_to_playing_song() -> void:
 	SfxPlayer.play_accept_sfx()
 	_discard_nav_history()
 
-	var source_records = source if source is Array else source.music_records
+	# All Songs is a TagLibTrackList, which is its own list of records
+	var source_records = source if source is Array or source is TagLibTrackList else source.music_records
 	container_history.append([MainMenuBuildRequest.new(index_action), null, null])
 	# All Songs is its own index page, so there's no list between it and the menu.
 	if index_action != songs_index:

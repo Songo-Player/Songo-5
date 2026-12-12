@@ -12,8 +12,26 @@
 		"footer": "footer/footer.tscn",
 		"main_song_view": "main_song_view/main_song_view.tscn",
 		"song_follow": "song_follow/song_follow.tscn",
-		"collection_button": "collection_button/collection_button.tscn",
-		"collection_header": "collection_header/collection_header.tscn"
+		"song_list_header": "song_list_header/song_list_header.tscn",
+		"song_list_item": "song_list_item/song_list_item.tscn",
+		"album_list_header": "album_list_header/album_list_header.tscn",
+		"album_list_item": "album_list_item/album_list_item.tscn",
+		"artist_list_header": "artist_list_header/artist_list_header.tscn",
+		"artist_list_item": "artist_list_item/artist_list_item.tscn",
+		"playlist_list_header": "playlist_list_header/playlist_list_header.tscn",
+		"playlist_list_item": "playlist_list_item/playlist_list_item.tscn",
+		"unknown_list_header": "unknown_list_header/unknown_list_header.tscn",
+		"unknown_list_item": "unknown_list_item/unknown_list_item.tscn"
+	},
+	"collection_settings": {
+		"song_list": {"layout": "horizontal_header_list", "list_direction": "vertical", "list_top_fade": 16, "list_bottom_fade": 16, "list_left_fade": 0, "list_right_fade": 0, "list_top_margin": 16, "list_bottom_margin": 16, "list_left_margin": 0, "list_right_margin": 3},
+		"album_list": {"layout": "horizontal_header_list", "list_direction": "vertical", "list_top_fade": 16, "list_bottom_fade": 16, "list_left_fade": 0, "list_right_fade": 0, "list_top_margin": 16, "list_bottom_margin": 16, "list_left_margin": 0, "list_right_margin": 3},
+		"artist_list": {"layout": "horizontal_header_list", "list_direction": "vertical", "list_top_fade": 16, "list_bottom_fade": 16, "list_left_fade": 0, "list_right_fade": 0, "list_top_margin": 16, "list_bottom_margin": 16, "list_left_margin": 0, "list_right_margin": 3},
+		"playlist_list": {"layout": "horizontal_header_list", "list_direction": "vertical", "list_top_fade": 16, "list_bottom_fade": 16, "list_left_fade": 0, "list_right_fade": 0, "list_top_margin": 16, "list_bottom_margin": 16, "list_left_margin": 0, "list_right_margin": 3},
+		"unknown_list": {"layout": "horizontal_header_list", "list_direction": "vertical", "list_top_fade": 16, "list_bottom_fade": 16, "list_left_fade": 0, "list_right_fade": 0, "list_top_margin": 16, "list_bottom_margin": 16, "list_left_margin": 0, "list_right_margin": 3}
+	},
+	"list_companions": {
+		"song_list": [{"name": "Shuffle Button", "scene": "song_list_shuffle_button/song_list_shuffle_button.tscn"}]
 	},
 	"tags": [
 		"minimal",

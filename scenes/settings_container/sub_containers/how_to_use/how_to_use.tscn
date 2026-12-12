@@ -181,14 +181,14 @@ autowrap_mode = 3
 layout_mode = 2
 theme_type_variation = &"SongoSettingsLabel"
 theme_override_font_sizes/font_size = 14
-text = "2. Go back to the Main Menu and hold Y to open the quick menu."
+text = "2. Quit Songo#5 from the Main Menu's Exit, or press Start + Select."
 autowrap_mode = 3
 
 [node name="Step3" type="Label" parent="ScrollContainer/Sections/BackgroundPlay/PanelContainer/MarginContainer/PanelContainer/MarginContainer/Body"]
 layout_mode = 2
 theme_type_variation = &"SongoSettingsLabel"
 theme_override_font_sizes/font_size = 14
-text = "3. Press right to \"Quit with Music\". Songo#5 closes and your queue keeps playing."
+text = "3. When asked whether to keep the music playing, choose \"Yes\". Songo#5 closes and your queue keeps playing. Check \"Don't ask me again\" to always give that answer; change it later with \"BG Music on Quit\" in Settings > Sound Settings."
 autowrap_mode = 3
 
 [node name="Returning" type="Label" parent="ScrollContainer/Sections/BackgroundPlay/PanelContainer/MarginContainer/PanelContainer/MarginContainer/Body"]

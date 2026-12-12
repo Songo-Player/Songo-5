@@ -3,7 +3,7 @@ class_name SavedQueueSource
 
 ## Which list the play queue was picked from, by type and name rather than by
 ## reference, so the navigation path back to it can be faked later (see
-## Controller._rebuild_nav_to_playing_song). "Quit with Music" saves it so the
+## Controller._rebuild_nav_to_playing_song). Quitting with music left playing saves it so the
 ## next boot can do the same for the music it left playing.
 
 const SAVE_PATH := "user://saved_queue_source.tres"

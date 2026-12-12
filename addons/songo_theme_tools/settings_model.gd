@@ -53,27 +53,26 @@ const KIND_HINTS := {
 }
 
 # ThemeManager.THEMABLE_COMPONENTS
-const COMPONENTS := ["main_menu", "background_root", "header", "main_song_view", "footer", "song_follow", "collection_button", "collection_header"]
+const COMPONENTS := ["main_menu", "background_root", "header", "main_song_view", "footer",
+	"song_list_header", "song_list_item", "album_list_header", "album_list_item",
+	"artist_list_header", "artist_list_item", "playlist_list_header", "playlist_list_item",
+	"unknown_list_header", "unknown_list_item"]
 
 # Key order for settings written from scratch; existing settings keep theirs.
 const KEY_ORDER := ["values", "labels", "default", "display_name", "description", "dependents", "visible_when"]
 
 var entries: Array = []
-var components := {}
 var error := ""
 
 # ---- Loading ----
 
 func load_from_text(text: String) -> bool:
 	entries.clear()
-	components = {}
 	error = ""
 	var data := ThemeJson.parse(text)
 	if data.is_empty():
 		error = "theme.json didn't parse. Fix it by hand first."
 		return false
-	if data.get("components") is Dictionary:
-		components = data["components"]
 	var settings = data.get("settings", {})
 	if not settings is Dictionary:
 		error = "\"settings\" in theme.json isn't an object, so it can't be edited here."
@@ -238,16 +237,6 @@ func commit_key(entry: Dictionary) -> void:
 			e["dirty"] = true
 	entry["committed_key"] = new
 
-# Component switches ({"setting": key, "scenes": {...}}) that pick a scene by
-# this setting's value: { component: [scene keys] }.
-func component_switches(key: String) -> Dictionary:
-	var out := {}
-	for component in components:
-		var c = components[component]
-		if c is Dictionary and c.get("setting") == key and c.get("scenes") is Dictionary:
-			out[component] = c["scenes"].keys()
-	return out
-
 # ---- Options ----
 
 # A committed change to an option's value: conditions in other settings that
@@ -394,8 +383,6 @@ func issues(entry: Dictionary) -> Dictionary:
 		errors.append("The key can only use letters, numbers and _, and can't start with a number.")
 	elif key_taken(key, entry):
 		errors.append("Another setting already uses the key \"%s\"." % key)
-	elif key != entry["committed_key"] and entry["committed_key"] != "" and not component_switches(entry["committed_key"]).is_empty():
-		errors.append("theme.json's components pick a scene with \"%s\", so it can't be renamed here; change the component first." % entry["committed_key"])
 	if str(data.get("display_name", "")).strip_edges() == "":
 		errors.append("Give it a name; it's what players see.")
 
@@ -431,12 +418,6 @@ func issues(entry: Dictionary) -> Dictionary:
 				if _index_of(other["data"].get("values", []), v) < 0:
 					errors.append("It's shown when %s is %s, which isn't one of its options any more." % [other["data"].get("display_name", other_key), display_value(v)])
 
-	var switches := component_switches(key)
-	for component in switches:
-		var scenes: Array = switches[component]
-		var missing := values.filter(func(v): return not str(v) in scenes).map(func(v): return display_value(v))
-		if not missing.is_empty():
-			warnings.append("The %s component picks its scene with this setting, but has no scene for %s; those fall back to the default option's scene." % [component, ", ".join(PackedStringArray(missing))])
 	warnings.append_array(entry["notes"])
 	return {"errors": errors, "warnings": warnings}
 

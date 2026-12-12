@@ -7,9 +7,6 @@ var songo_settings = SongoSettings.get_instance()
 # the info panel from showing at the same time.
 var showing: bool = false
 
-# Only builds with background play enabled (and the editor) offer Quit with Music
-var bg_play_available: bool = SongoPlayer.bg_play_enabled()
-
 
 func open_menu() -> void:
 	showing = true
@@ -22,39 +19,28 @@ func close_menu() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if showing:
-		for action_event in InputMap.action_get_events("ui_up"):
-			if event.is_match(action_event) and event.is_pressed():
-				handle_playlist_quick_edit()
-				break  # Stop after finding a match
-
-		for action_event in InputMap.action_get_events("ui_down"):
-			if event.is_match(action_event) and event.is_pressed():
-				handle_queue_music()
-				break  # Stop after finding a match
-
-		for action_event in InputMap.action_get_events("ui_left"):
-			if event.is_match(action_event) and event.is_pressed():
-				if Controller.nav_label.size() == 1:
-					# Step counter-clockwise: 0 -> 270 -> 180 -> 90 -> 0
-					songo_settings.display_rotation = posmod(songo_settings.display_rotation - 90, 360)
-					songo_settings.save()
-					UiHelper.apply_rotation()
-					DeviceOS.apply_action_bindings()
-				else:
-					change_target_playlist(-1)
-				break  # Stop after finding a match
-
-		for action_event in InputMap.action_get_events("ui_right"):
-			if event.is_match(action_event) and event.is_pressed():
-				if Controller.nav_label.size() != 1:
-					change_target_playlist(1)
-				elif bg_play_available && %QuitWithMusic.visible:
-					Controller.quit_songo_with_music()
-				break  # Stop after finding a match
-
-	if showing:
-		get_viewport().set_input_as_handled()
+	if not showing: return
+	# is_action_pressed matches the way Input does, so bindings to physical
+	# keys (Songo's keyboard defaults) work too; event.is_match(binding) misses them.
+	if event.is_action_pressed("ui_up"):
+		handle_playlist_quick_edit()
+	elif event.is_action_pressed("ui_down"):
+		handle_queue_music()
+	elif event.is_action_pressed("ui_left"):
+		if Controller.nav_label.size() == 1:
+			# Step counter-clockwise: 0 -> 270 -> 180 -> 90 -> 0
+			songo_settings.display_rotation = posmod(songo_settings.display_rotation - 90, 360)
+			songo_settings.save()
+			UiHelper.apply_rotation()
+			DeviceOS.apply_action_bindings()
+	# L1/R1 step through the target playlists
+	elif event.is_action_pressed("L1"):
+		if Controller.nav_label.size() != 1:
+			change_target_playlist(-1)
+	elif event.is_action_pressed("R1"):
+		if Controller.nav_label.size() != 1:
+			change_target_playlist(1)
+	get_viewport().set_input_as_handled()
 
 
 func change_target_playlist(direction: int) -> void:
@@ -142,12 +128,6 @@ func update_quick_menu_vals():
 	else:
 		%RotateDisplay.hide()
 
-	# Only when there's music to carry on, otherwise it'd just be a normal quit
-	if bg_play_available && Controller.nav_label.size() == 1 && SongoPlayer.is_playing():
-		%QuitWithMusic.show()
-		actions_available = true
-	else:
-		%QuitWithMusic.hide()
 	%NoQuickMenuActions.visible = not actions_available
 
 func handle_playlist_quick_edit():

@@ -373,7 +373,7 @@ layout_mode = 2
 focus_mode = 0
 mouse_filter = 2
 theme_override_constants/minimum_character_width = 3
-text = "60"
+text = "30"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/MiscSection/PanelContainer/MarginContainer2/VBoxContainer/PanelContainer4/MarginContainer/TargetFpsSetting/Hbox"]
 custom_minimum_size = Vector2(80, 0)

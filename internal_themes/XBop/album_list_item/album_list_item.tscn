@@ -1,0 +1,83 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://internal_themes/XBop/album_list_item/album_list_item.gd" id="1_vw0uk"]
+[ext_resource type="Texture2D" uid="uid://c7chqmum3whu7" path="res://assets/music.svg" id="2_d3ijc"]
+[ext_resource type="Texture2D" uid="uid://byeluf85nlgra" path="res://assets/record.svg" id="3_xaphc"]
+[sub_resource type="Gradient" id="Gradient_1drjx"]
+colors = PackedColorArray(0.603736, 0.0188367, 1.92523e-07, 1, 1, 0.566063, 0.597837, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sakrc"]
+gradient = SubResource("Gradient_1drjx")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g2lnx"]
+texture = SubResource("GradientTexture2D_sakrc")
+
+[node name="AlbumListItem" type="MarginContainer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 66.0
+grow_horizontal = 2
+script = ExtResource("1_vw0uk")
+
+[node name="AlbumButtonContainer" type="MarginContainer" parent="."]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="AlbumButtonContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="MarginContainer" type="MarginContainer" parent="AlbumButtonContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="AlbumButtonContainer/HBoxContainer/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_g2lnx")
+
+[node name="AlbumFallbackCover" type="TextureRect" parent="AlbumButtonContainer/HBoxContainer/MarginContainer/PanelContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_xaphc")
+expand_mode = 3
+
+[node name="AlbumCover" type="TextureRect" parent="AlbumButtonContainer/HBoxContainer/MarginContainer/PanelContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_d3ijc")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AlbumInfo" type="VBoxContainer" parent="AlbumButtonContainer/HBoxContainer" groups=["modulate_targets"]]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="AlbumName" type="Label" parent="AlbumButtonContainer/HBoxContainer/AlbumInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "testing
+"
+text_overrun_behavior = 3
+
+[node name="ArtistName" type="Label" parent="AlbumButtonContainer/HBoxContainer/AlbumInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Artist name"
+text_overrun_behavior = 3

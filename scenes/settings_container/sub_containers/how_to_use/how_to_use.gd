@@ -4,7 +4,7 @@ func setup():
 	pass
 
 func _ready():
-	# Same check the quick menu uses to offer "Quit with Music"
+	# Same check quitting uses to offer leaving the music playing
 	%BackgroundPlay.visible = SongoPlayer.bg_play_enabled()
 	_setup_sub_section_toggles()
 	await get_tree().process_frame

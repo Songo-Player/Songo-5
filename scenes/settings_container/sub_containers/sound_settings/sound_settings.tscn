@@ -314,6 +314,79 @@ theme_override_font_sizes/font_size = 14
 text = "How long songs crossfade into each other near the end of playback. Set to 0 to disable blending."
 autowrap_mode = 2
 
+[node name="BgMusicOnQuitSettingContainer" type="PanelContainer" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_rm64k")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BgMusicOnQuitSetting" type="VBoxContainer" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Hbox" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer/VBoxContainer/BgMusicOnQuitSetting"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer/VBoxContainer/BgMusicOnQuitSetting/Hbox"]
+layout_mode = 2
+theme_type_variation = &"SongoSettingsLabel"
+text = "BG Music on Quit"
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer/VBoxContainer/BgMusicOnQuitSetting/Hbox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BgMusicOnQuitDisplayLabel" type="LineEdit" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer/VBoxContainer/BgMusicOnQuitSetting/Hbox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+mouse_filter = 2
+theme_override_constants/minimum_character_width = 0
+text = "Ask"
+alignment = 1
+max_length = 5
+expand_to_text_length = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer/VBoxContainer/BgMusicOnQuitSetting/Hbox"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+script = ExtResource("4_hcabh")
+
+[node name="BgMusicOnQuitDown" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer/VBoxContainer/BgMusicOnQuitSetting/Hbox/HBoxContainer" instance=ExtResource("3_1t4tl")]
+layout_mode = 2
+text = "
+"
+icon = ExtResource("4_pby56")
+
+[node name="BgMusicOnQuitUp" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer/VBoxContainer/BgMusicOnQuitSetting/Hbox/HBoxContainer" instance=ExtResource("3_1t4tl")]
+layout_mode = 2
+text = "
+"
+icon = ExtResource("5_q46vm")
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer/VBoxContainer/BgMusicOnQuitSetting"]
+layout_mode = 2
+theme_override_constants/margin_top = 6
+
+[node name="Label" type="Label" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer/VBoxContainer/BgMusicOnQuitSetting/MarginContainer"]
+layout_mode = 2
+theme_type_variation = &"SongoSettingsLabel"
+theme_override_font_sizes/font_size = 14
+text = "Whether music that's playing when you quit keeps playing in the background. \"Ask\" asks each time you quit, \"On\" always keeps it playing, \"Off\" always stops it."
+autowrap_mode = 2
+
 [node name="EQSettingContainer" type="PanelContainer" parent="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer"]
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_rm64k")
@@ -998,6 +1071,8 @@ text = "Reset to Defaults
 [connection signal="pressed" from="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/StreamBufferLengthSettingContainer/MarginContainer/VBoxContainer/BufferLengthSetting/Hbox/HBoxContainer/BufferLengthUp" to="." method="_on_buffer_length_up_pressed"]
 [connection signal="pressed" from="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/PlaybackBlendSettingContainer/MarginContainer/VBoxContainer/PlaybackBlendSetting/Hbox/HBoxContainer/PlaybackBlendDown" to="." method="_on_playback_blend_down_pressed"]
 [connection signal="pressed" from="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/PlaybackBlendSettingContainer/MarginContainer/VBoxContainer/PlaybackBlendSetting/Hbox/HBoxContainer/PlaybackBlendUp" to="." method="_on_playback_blend_up_pressed"]
+[connection signal="pressed" from="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer/VBoxContainer/BgMusicOnQuitSetting/Hbox/HBoxContainer/BgMusicOnQuitDown" to="." method="_on_bg_music_on_quit_down_pressed"]
+[connection signal="pressed" from="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/BgMusicOnQuitSettingContainer/MarginContainer/VBoxContainer/BgMusicOnQuitSetting/Hbox/HBoxContainer/BgMusicOnQuitUp" to="." method="_on_bg_music_on_quit_up_pressed"]
 [connection signal="pressed" from="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/EQSettingContainer/MarginContainer/VBoxContainer/UseEqualizerSetting/Hbox/UseEqualizerButton" to="." method="_on_use_equalizer_button_pressed"]
 [connection signal="pressed" from="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/EQSettingContainer/MarginContainer/VBoxContainer/EQBandsContainer/Band1Setting/Hbox/HBoxContainer/dbDown" to="." method="_on_eq_band_down_pressed" binds= [1]]
 [connection signal="pressed" from="ScrollContainer/VBoxContainer/MainSection/PanelContainer/MarginContainer2/VBoxContainer/EQSettingContainer/MarginContainer/VBoxContainer/EQBandsContainer/Band1Setting/Hbox/HBoxContainer/dbUp" to="." method="_on_eq_band_up_pressed" binds= [1]]

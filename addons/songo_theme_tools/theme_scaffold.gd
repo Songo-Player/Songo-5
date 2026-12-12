@@ -83,12 +83,25 @@ A Songo-5 theme. Edit its name, author, tags and so on from the Songo Themes
 dock's theme.json section, and pack it with Pack Theme.
 
 - theme.tres is merged over the app's base theme, so styles, colors, fonts and
-  constants set there (e.g. CollectionOptions) apply across the app.
+  constants set there apply across the app.
+- How list pages are laid out and how their edges fade is set per list in
+  theme.json's "collection_settings" (Collection Components in the dock).
 - Components (main_menu, header, footer, background_root, main_song_view,
-  song_follow, collection_button, collection_header) not listed under
+  and each list's header and item: song_list_header, song_list_item,
+  album_list_header ... unknown_list_item) not listed under
   "components" in theme.json use Songo Classic's. To customize one, copy its
   folder from another theme into this one and add it to "components", e.g.
   "header": "header/header.tscn". Update the copy's res:// paths to point here.
+- List companions are scenes of your own shown at the start of a list (Songo
+  Classic's song list has a Shuffle Button one). Add them with
+  "+ List Companion" under a list's Scene Components in Songo Theme Tools;
+  a list this theme doesn't list in "list_companions" uses Songo Classic's.
+- Song follow (the now playing bar while browsing) isn't a component: the
+  theme shows it wherever it likes, usually from its footer or header, when
+  ThemeHelper.song_follow_open_request fires, and hides it on
+  song_follow_close_request. Songo Classic's footer shows how, with its own
+  song_follow scene; it uses ThemeHelper.content_margin for the bar's sides so
+  it lines up with the page.
 - preview.png is what the theme picker shows; replace the placeholder with a
   640x480 screenshot.
 - Put fonts, images and shared scripts in assets/.

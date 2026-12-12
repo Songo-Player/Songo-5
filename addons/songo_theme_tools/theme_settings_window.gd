@@ -859,9 +859,6 @@ func _build_dependents(entry: Dictionary) -> void:
 			_changed(entry))
 		grid.add_child(check)
 	_detail.add_child(grid)
-	var switches := model.component_switches(entry["key"])
-	for component in switches:
-		_detail.add_child(_hint("theme.json's %s component picks its scene from this setting (scenes for: %s)." % [component, ", ".join(PackedStringArray(switches[component]))]))
 	var extra := data.keys().filter(func(k): return not k in Model.KEY_ORDER)
 	if not extra.is_empty():
 		_detail.add_child(_hint("Also has %s in theme.json; kept as is." % ", ".join(PackedStringArray(extra))))

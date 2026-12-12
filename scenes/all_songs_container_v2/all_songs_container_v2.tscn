@@ -1,10 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://btic7df4w8tsw"]
+[gd_scene load_steps=5 format=3 uid="uid://btic7df4w8tsw"]
 
 [ext_resource type="Script" path="res://scenes/all_songs_container_v2/all_songs_container_v_2.gd" id="1_suu2u"]
 [ext_resource type="Script" path="res://scenes/theme_injections/theme_collection_header/theme_collection_header.gd" id="2_8j4tb"]
 [ext_resource type="Script" path="res://utilities/virtualized_list.gd" id="4_pb0pu"]
-[ext_resource type="Texture2D" uid="uid://dt2pe77pksx87" path="res://assets/shuffle.svg" id="5_qng1g"]
-[ext_resource type="Texture2D" uid="uid://ecyapgsdhese" path="res://assets/XboxSeriesX_X.png" id="6_pjg6k"]
 [ext_resource type="Script" path="res://scenes/all_songs_container_v2/fade.gd" id="6_wgw2r"]
 
 [node name="AllSongsContainerV2" type="BoxContainer"]
@@ -61,68 +59,13 @@ focus_first_item = false
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ShuffleButtonMarginContainer" type="MarginContainer" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer"]
+[node name="CompanionsHost" type="BoxContainer" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"ListSectionMargin"
-
-[node name="ListPanelContainer" type="PanelContainer" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-theme_type_variation = &"ListPanelContainer"
-
-[node name="ListSectionInnerMargin" type="MarginContainer" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer"]
-layout_mode = 2
-theme_type_variation = &"ListSectionInnerMargin"
-
-[node name="ListButtonOuterMargin" type="MarginContainer" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer/ListSectionInnerMargin"]
-layout_mode = 2
-theme_type_variation = &"ListButtonOuterMargin"
-
-[node name="ShuffleButton" type="Button" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"ListButton"
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 4
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/MarginContainer"]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="ShuffleIcon" type="TextureRect" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/MarginContainer/HBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("5_qng1g")
-expand_mode = 3
-
-[node name="ShuffleText1" type="Label" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/MarginContainer/HBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Shuffle Play (or press"
-
-[node name="TextureRect2" type="TextureRect" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/MarginContainer/HBoxContainer"]
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("6_pjg6k")
-expand_mode = 3
-
-[node name="ShuffleText2" type="Label" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/MarginContainer/HBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "from anywhere)"
-text_overrun_behavior = 3
+theme_override_constants/separation = 0
+vertical = true
 
 [node name="ListSectionMargin" type="MarginContainer" parent="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer"]
 layout_mode = 2
@@ -174,7 +117,3 @@ autowrap_mode = 2
 layout_mode = 2
 
 [connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
-[connection signal="focus_entered" from="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/ShuffleButton" to="." method="_on_shuffle_button_focus_entered"]
-[connection signal="focus_exited" from="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/ShuffleButton" to="." method="_on_shuffle_button_focus_exited"]
-[connection signal="mouse_entered" from="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/ShuffleButton" to="." method="_on_shuffle_button_mouse_entered"]
-[connection signal="pressed" from="MarginContainer/Fade/VirtualizedListContainer/VirtualizedList/VBoxContainer/ShuffleButtonMarginContainer/ListPanelContainer/ListSectionInnerMargin/ListButtonOuterMargin/ShuffleButton" to="." method="_on_shuffle_button_pressed"]

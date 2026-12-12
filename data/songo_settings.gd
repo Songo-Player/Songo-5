@@ -18,6 +18,12 @@ const TARGET_FPS_OPTIONS = [15, 30, 60, 120]
 
 enum START_BEHAVIOR {LOCK, SLEEP, LOCK_SLEEP, KEEP_AWAKE}
 
+# Whether quitting with music playing leaves it playing in the background (in
+# builds with background play, see SongoPlayer.bg_play_enabled). ASK shows the
+# quit prompt; its "Don't ask me again" saves the answer as ON or OFF.
+enum BG_MUSIC_ON_QUIT {ASK, ON, OFF}
+const BG_MUSIC_ON_QUIT_NAMES = ["Ask", "On", "Off"]
+
 # Remappable input action -> the setting holding its binding
 const ACTION_BINDINGS = {
 	"ui_accept": "confirm_binding",
@@ -68,6 +74,7 @@ const JOY_BUTTON_NAMES = [
 @export var music_volume: float = 1.0
 @export var playback_blend_time: float = 4.0
 @export var use_equalizer: bool = false
+@export var bg_music_on_quit: BG_MUSIC_ON_QUIT = BG_MUSIC_ON_QUIT.ASK
 @export var equalizer: SongoEqualizer = SongoEqualizer.new()
 @export var clock_24_hour: bool = true
 #@export var theme_color_index = 0
@@ -120,7 +127,7 @@ const JOY_BUTTON_NAMES = [
 # The theme picked in UI and Customization. "" until one is picked, which uses
 # the default theme (ThemeManager.default_theme_path: songo.conf's, or Songo Classic)
 @export var theme_path = ""
-@export var target_fps_index = 2 # 60fps
+@export var target_fps_index = 1 # 30fps
 # Plugins (by plugin.json name) PluginManager loads. Every plugin starts out
 # disabled until it's enabled from Plugin Management.
 @export var enabled_plugins: Array[String] = []

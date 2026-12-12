@@ -1,7 +1,79 @@
-[gd_resource type="Theme" load_steps=11 format=3 uid="uid://bhmt8rt664jqw"]
+[gd_resource type="Theme" load_steps=16 format=3 uid="uid://bhmt8rt664jqw"]
 
-[ext_resource type="FontFile" path="res://assets/fonts/NotoSansCJKjp-Medium-Latin.otf" id="1_22c5f"]
-[ext_resource type="FontFile" uid="uid://7qxv18dwsw0i" path="res://internal_themes/Ringing/assets/Knewave-Regular.ttf" id="2_yuign"]
+[ext_resource type="FontFile" uid="uid://dvmca6au0de7a" path="res://assets/fonts/NotoSansCJKjp-Medium-Latin.otf" id="1_22c5f"]
+[ext_resource type="FontFile" uid="uid://bv25i78qksh7u" path="res://internal_themes/Ringing/assets/Knewave-Regular.ttf" id="2_yuign"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hgrab"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.008, 0.514, 0.569, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hghil"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hgprs"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.00392157, 0.12549, 0.305882, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hscrl"]
+content_margin_bottom = 18.0
+bg_color = Color(0.98, 0.663, 0.408, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.972549, 0.333333, 0.145098, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hscfc"]
+content_margin_left = 2.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
+bg_color = Color(0.98, 0.663, 0.408, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.972549, 0.333333, 0.145098, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eatph"]
 content_margin_left = 20.0
@@ -102,12 +174,14 @@ expand_margin_left = 2.0
 expand_margin_right = 2.0
 
 [resource]
-CollectionOptions/constants/list_bottom_fade = 16
-CollectionOptions/constants/list_top_fade = 16
-CollectionOptions/constants/vertical_layout = 0
 Button/fonts/font = ExtResource("1_22c5f")
 DirSelectContentMargin/base_type = &"MarginContainer"
 DirSelectContentMargin/constants/margin_left = 80
+HScrollBar/styles/grabber = SubResource("StyleBoxFlat_hgrab")
+HScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_hghil")
+HScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_hgprs")
+HScrollBar/styles/scroll = SubResource("StyleBoxFlat_hscrl")
+HScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_hscfc")
 ItemList/fonts/font = ExtResource("1_22c5f")
 Label/fonts/font = ExtResource("1_22c5f")
 ListButton/base_type = &"Button"

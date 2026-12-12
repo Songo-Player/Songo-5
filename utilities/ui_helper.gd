@@ -6,6 +6,7 @@ signal ui_event(event: EVENT)
 
 var darkout: Control
 var app_message: Control
+var quit_prompt: Control
 var content_body: Control
 var content_margin_container: Control
 var keyboard: Control
@@ -88,10 +89,16 @@ func capped_card_side_margin(area_size: Vector2, base_margin: int) -> int:
 func apply_content_margin(new_margin: int):
 	content_margin_container.add_theme_constant_override("margin_left", new_margin)
 	content_margin_container.add_theme_constant_override("margin_right", new_margin)
+	# For theme components outside the page body (e.g. a footer's song follow)
+	ThemeHelper.content_margin = new_margin
 
 	
 	
 func route_inputs(active_container, delta):
+	# The app is paused under the quit prompt, so the page doesn't get inputs either
+	if quit_prompt.visible:
+		if Input.is_action_just_pressed("back"): quit_prompt.cancel()
+		return
 	if Input.is_action_just_pressed("back"):
 		if app_message.visible:
 			app_message.dismiss()

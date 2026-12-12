@@ -34,10 +34,12 @@ func _ready() -> void:
 	UiHelper.transform_container = %TransformContainer
 
 	await get_tree().process_frame
-	# A preview capture run (see PreviewCapture) shows the theme being captured
-	# without changing the saved theme.
+	# A preview capture run (see PreviewCapture) shows the theme being captured,
+	# and a run started from the theme dock (ThemeManager.run_theme_override) the
+	# theme it was started with, both without changing the saved theme.
 	var capturing := PreviewCapture.active()
-	ThemeManager.set_current_theme(PreviewCapture.theme_path() if capturing else songo_settings.theme_path)
+	var start_theme: String = PreviewCapture.theme_path() if capturing else ThemeManager.run_theme_override()
+	ThemeManager.set_current_theme(start_theme if start_theme != "" else songo_settings.theme_path)
 	
 
 	#if songo_settings.force_screen_fit == true:
@@ -51,6 +53,7 @@ func _ready() -> void:
 	get_tree().root.set_process_input(true)
 	
 	UiHelper.app_message = %AppMessage
+	UiHelper.quit_prompt = %QuitPrompt
 	UiHelper.content_body = %ContentBody
 	UiHelper.content_margin_container = %ContentMargin
 	UiHelper.flash_message_box = %FlashMessageBox
@@ -222,9 +225,14 @@ func _preload_pages_after_switch():
 # one before its load finishes is fine, load() waits for the threaded load.
 func _preload_pages():
 	var paths = [Controller.ALL_SONGS_CONTAINER, Controller.SONG_PANEL_CONTAINER, SONG_BUTTON]
-	for component in ["collection_header", "collection_button", "main_song_view"]:
-		var path = ThemeManager.get_scene_path(component)
-		if path is String && ResourceLoader.exists(path): paths.append(path)
+	var theme_paths := [ThemeManager.get_component_path("main_song_view")]
+	for list in CollectionSettings.LISTS:
+		theme_paths.append(ThemeManager.get_list_scene_path(list, "header"))
+		theme_paths.append(ThemeManager.get_list_scene_path(list, "item"))
+		for companion in ThemeManager.get_list_companions(list):
+			theme_paths.append(companion["path"])
+	for path in theme_paths:
+		if path is String && ResourceLoader.exists(path) && not path in paths: paths.append(path)
 
 	for path in paths:
 		ResourceLoader.load_threaded_request(path)

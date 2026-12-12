@@ -1,0 +1,165 @@
+[gd_scene load_steps=8 format=3 uid="uid://djnjgxw6lp45w"]
+
+[ext_resource type="Script" path="res://internal_themes/Ringing/album_list_item/album_list_item.gd" id="1_h0dti"]
+[ext_resource type="Texture2D" uid="uid://c7chqmum3whu7" path="res://assets/music.svg" id="3_do6r7"]
+[ext_resource type="Texture2D" uid="uid://byeluf85nlgra" path="res://assets/record.svg" id="4_yiotc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yfrft"]
+border_width_bottom = 1
+border_color = Color(0.596078, 0.419608, 0.607843, 1)
+
+[sub_resource type="Gradient" id="Gradient_sb1vj"]
+colors = PackedColorArray(0.603736, 0.0188367, 1.92523e-07, 1, 1, 0.566063, 0.597837, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v0suy"]
+gradient = SubResource("Gradient_sb1vj")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_10nbq"]
+texture = SubResource("GradientTexture2D_v0suy")
+
+[node name="AlbumListItem" type="MarginContainer"]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("1_h0dti")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_right = 2
+
+[node name="ButtonSeparator" type="HSeparator" parent="MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 0
+theme_override_styles/separator = SubResource("StyleBoxFlat_yfrft")
+
+[node name="AlbumButtonContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+
+[node name="RowView" type="HBoxContainer" parent="AlbumButtonContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="MarginContainer" type="MarginContainer" parent="AlbumButtonContainer/RowView"]
+layout_mode = 2
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="AlbumButtonContainer/RowView/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_10nbq")
+
+[node name="AlbumFallbackCover" type="TextureRect" parent="AlbumButtonContainer/RowView/MarginContainer/PanelContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_yiotc")
+expand_mode = 3
+
+[node name="AlbumCover" type="TextureRect" parent="AlbumButtonContainer/RowView/MarginContainer/PanelContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_do6r7")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AlbumButtonContainer/RowView"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+alignment = 1
+
+[node name="AlbumName" type="Label" parent="AlbumButtonContainer/RowView/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.00392157, 0.12549, 0.305882, 1)
+theme_override_font_sizes/font_size = 22
+text = "testing
+"
+text_overrun_behavior = 3
+
+[node name="AlbumArtistName" type="Label" parent="AlbumButtonContainer/RowView/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.00392157, 0.12549, 0.305882, 1)
+theme_override_font_sizes/font_size = 16
+text = "Artist name"
+text_overrun_behavior = 3
+
+[node name="CardView" type="MarginContainer" parent="AlbumButtonContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AlbumButtonContainer/CardView"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="AlbumButtonContainer/CardView/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_10nbq")
+
+[node name="CardFallbackCover" type="TextureRect" parent="AlbumButtonContainer/CardView/VBoxContainer/PanelContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 132)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_yiotc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardCover" type="TextureRect" parent="AlbumButtonContainer/CardView/VBoxContainer/PanelContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(132, 132)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_do6r7")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CardName" type="Label" parent="AlbumButtonContainer/CardView/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.00392157, 0.12549, 0.305882, 1)
+theme_override_font_sizes/font_size = 18
+text = "Album name"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="CardSubtitle" type="Label" parent="AlbumButtonContainer/CardView/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.00392157, 0.12549, 0.305882, 1)
+theme_override_font_sizes/font_size = 14
+text = "Artist name"
+horizontal_alignment = 1
+text_overrun_behavior = 3

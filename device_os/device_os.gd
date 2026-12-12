@@ -81,7 +81,7 @@ func get_os_name():
 
 # Idle suppression (chai set-idle-suppression) follows playback while Songo is
 # open, so the CFW doesn't dim, sleep, or suspend on lid close while music
-# plays. It's always turned off when Songo exits, even if "Quit with Music"
+# plays. It's always turned off when Songo exits, even if quitting
 # leaves the music player running. When Songo opens again and picks that
 # player back up, SongoPlayer's music_started turns it back on.
 func setup_device_hallkey():

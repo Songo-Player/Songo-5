@@ -1,7 +1,6 @@
 extends MarginContainer
 class_name ThemeMainSongView
 
-const DEFAULT_SCENE_PATH = "res://internal_themes/SongoClassic/main_song_view/main_song_view.tscn"
 var theme_element: Control
 var songo_settings = SongoSettings.get_instance()
 var songo_data = SongoDataResource.get_instance()
@@ -20,11 +19,7 @@ func _setup_from_theme():
 	if theme_element:
 		theme_element.queue_free()
 		await Engine.get_main_loop().process_frame
-	var theme_background_root_path = ThemeManager.get_scene_path('main_song_view')
-	if theme_background_root_path:
-		new_element = load(theme_background_root_path).instantiate()
-	else:
-		new_element = load(DEFAULT_SCENE_PATH).instantiate()
+	new_element = ThemeManager.instantiate_component("main_song_view")
 	theme_element = new_element
 	add_child(new_element)
 	_on_started_new_song(SongoPlayer.get_current_music_record())
