@@ -22,43 +22,31 @@ const CAPTURE_TIMEOUT_MSEC := 30000
 
 # Top-level theme.json values edited by the theme.json section, in display
 # order: [key, label, kind]. "string" is a text box; "list" is an array of
-# strings edited row by row and saved inline (["a", "b"]); "ai_usage" is a
-# whole number from AI_USAGE_MIN to AI_USAGE_MAX, or absent when not set;
-# "text" is a multi-line box.
+# strings edited row by row and saved inline (["a", "b"]); "text" is a
+# multi-line box; "bool" is a check box, written as true and removed from the
+# file when unchecked.
 const META_FIELDS := [
 	["name", "Name", "string"],
 	["version", "Version", "string"],
 	["author", "Author", "string"],
 	["description", "Description", "text"],
 	["co_authors", "Co-Authors", "list"],
-	["ai_usage", "AI Usage", "ai_usage"],
 	["tags", "Tags", "list"],
+	["exiled", "Exiled", "bool"],
 ]
 # The fields grouped in a panel at the top of the theme.json section.
 const META_PANEL_KEYS := ["name", "version", "author", "description"]
-const AI_USAGE_MIN := 0
-const AI_USAGE_MAX := 5
-const AI_USAGE_NOT_SET := -1
-# What each AI Usage value means, shown beside it in the dropdown (the dock's
-# only; theme.json stores just the number).
-const AI_USAGE_DESCRIPTIONS := {
-	0: "No AI Usage at all",
-	1: "Minimal Usage",
-	2: "around 20% done with AI",
-	3: "around 45% done with AI",
-	4: "Majority done with AI",
-	5: "Clanker made",
-}
 # Where a key goes when a theme.json doesn't have it yet: after the first of
 # these keys the file has (otherwise at the top).
 const META_INSERT_AFTER := {
 	"version": ["name"],
 	"author": ["version", "name"],
 	"co_authors": ["author", "version", "name"],
-	"ai_usage": ["co_authors", "author", "version", "name"],
-	"description": ["ai_usage", "co_authors", "author", "version", "name"],
-	"tags": ["description", "ai_usage", "co_authors", "author", "name"],
+	"description": ["co_authors", "author", "version", "name"],
+	"tags": ["description", "co_authors", "author", "name"],
+	"exiled": ["tags", "description", "co_authors", "author", "version", "name"],
 }
+const EXILED_TOOLTIP := "Exiled themes are left off the theme page (songo-player.github.io/Songo-5-Themes) and out of the Theme Downloader plugin's catalog.\nThey're still released on GitHub, so they can be downloaded from the Songo-5-Themes repo and installed by hand.\nUnchecked, the key is removed from theme.json."
 const StringListEditor := preload("string_list_editor.gd")
 # Seconds after the last change before the theme.json section saves.
 const META_AUTOSAVE_DELAY := 0.6
@@ -84,8 +72,7 @@ var _meta_toggle: Button
 var _meta_box: VBoxContainer
 var _meta_fields := {}  # key -> LineEdit (string fields)
 var _meta_lists := {}   # key -> StringListEditor (list fields)
-var _meta_ai_usage: OptionButton  # item id = value, AI_USAGE_NOT_SET for none
-var _meta_ai_usage_note := ""      # set when the file holds an out-of-range value
+var _meta_bools := {}   # key -> CheckBox (bool fields)
 var _meta_description: TextEdit
 var _meta_list_toggles := {}  # list field key -> its summary toggle
 var _meta_root_dir: Label
@@ -345,25 +332,20 @@ func _build_meta_section() -> void:
 	_meta_box.add_child(rest_grid)
 	for field in META_FIELDS:
 		var grid := panel_grid if field[0] in META_PANEL_KEYS else rest_grid
-		if field[2] == "ai_usage":
-			_meta_ai_usage = OptionButton.new()
-			_meta_ai_usage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			# Long descriptions shouldn't widen the dock.
-			_meta_ai_usage.clip_text = true
-			_meta_ai_usage.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			_meta_ai_usage.tooltip_text = "How much AI was used to make this theme, from %d to %d." % [AI_USAGE_MIN, AI_USAGE_MAX]
-			_meta_ai_usage.add_item("Not set", AI_USAGE_NOT_SET)
-			for value in range(AI_USAGE_MIN, AI_USAGE_MAX + 1):
-				_meta_ai_usage.add_item("%d - %s" % [value, AI_USAGE_DESCRIPTIONS[value]], value)
-			_meta_ai_usage.item_selected.connect(func(_i): _on_meta_changed())
-			_add_meta_row(grid, field[1], _meta_ai_usage)
-		elif field[2] == "text":
+		if field[2] == "text":
 			_meta_description = TextEdit.new()
 			_meta_description.custom_minimum_size.y = 72
 			_meta_description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			_meta_description.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 			_meta_description.text_changed.connect(_on_meta_changed)
 			_add_meta_row(grid, field[1], _meta_description)
+		elif field[2] == "bool":
+			var check := CheckBox.new()
+			check.text = "Hide from the theme page and Theme Downloader"
+			check.tooltip_text = EXILED_TOOLTIP if field[0] == "exiled" else ""
+			check.toggled.connect(func(_on): _on_meta_changed())
+			_meta_bools[field[0]] = check
+			_add_meta_row(grid, field[1], check)
 		elif field[2] == "list":
 			var list := StringListEditor.new("Add " + field[1].to_lower().trim_suffix("s"))
 			list.changed.connect(_on_meta_changed)
@@ -1559,15 +1541,8 @@ func _load_meta(theme: Dictionary, force := false) -> void:
 	for key in _meta_lists:
 		_meta_lists[key].set_values(_as_string_list(data.get(key)))
 		_update_list_summary(key)
-	_meta_ai_usage_note = ""
-	var ai_usage := AI_USAGE_NOT_SET
-	if data.has("ai_usage"):
-		var raw = data["ai_usage"]
-		if (raw is float or raw is int) and raw == floorf(raw) and raw >= AI_USAGE_MIN and raw <= AI_USAGE_MAX:
-			ai_usage = int(raw)
-		else:
-			_meta_ai_usage_note = "theme.json has ai_usage = %s, which isn't a whole number from %d to %d. Pick a value to replace it." % [JSON.stringify(raw), AI_USAGE_MIN, AI_USAGE_MAX]
-	_meta_ai_usage.select(_meta_ai_usage.get_item_index(ai_usage))
+	for key in _meta_bools:
+		_meta_bools[key].set_pressed_no_signal(data.get(key, false) == true)
 	_meta_root_dir.text = str(data.get("rootDir", "(none)"))
 	_show_preview()
 	_meta_loading = false
@@ -1578,7 +1553,8 @@ func _load_meta(theme: Dictionary, force := false) -> void:
 	_meta_description.editable = editable
 	for key in _meta_lists:
 		_meta_lists[key].set_editable(editable)
-	_meta_ai_usage.disabled = not editable
+	for key in _meta_bools:
+		_meta_bools[key].disabled = not editable
 	_meta_loaded = _meta_values() if editable else {}
 	_meta_original = _meta_loaded.duplicate()
 	_meta_saved_once = false
@@ -1593,7 +1569,8 @@ func _meta_values() -> Dictionary:
 	values["description"] = _meta_description.text.strip_edges()
 	for key in _meta_lists:
 		values[key] = _meta_lists[key].get_values()
-	values["ai_usage"] = _meta_ai_usage.get_selected_id()
+	for key in _meta_bools:
+		values[key] = _meta_bools[key].button_pressed
 	return values
 
 # A theme.json array of strings, or a hand-written "a, b" string, as a list.
@@ -1629,8 +1606,6 @@ func _on_meta_changed() -> void:
 		_set_meta_status(error + " Changes are saved once it's fixed.", true)
 		return
 	var warnings := PackedStringArray()
-	if _meta_ai_usage_note != "" and not "ai_usage" in changed:
-		warnings.append(_meta_ai_usage_note)
 	var values := _meta_values()
 	if not _meta_original.is_empty() and (values["name"] != _meta_original["name"] or values["version"] != _meta_original["version"]):
 		warnings.append("Changing the name or version starts players' saved settings for this theme fresh.")
@@ -1693,11 +1668,11 @@ func _save_meta(refresh_after := true) -> void:
 			if existing.has(candidate):
 				after = candidate
 				break
-		if key == "ai_usage":
-			if values[key] == AI_USAGE_NOT_SET:
-				text = ThemeJson.remove_key(text, key)
+		if key in _meta_bools:
+			if values[key]:
+				text = ThemeJson.set_bool(text, key, true, after)
 			else:
-				text = ThemeJson.set_int(text, key, values[key], after)
+				text = ThemeJson.remove_key(text, key)
 		elif key in _meta_lists:
 			text = ThemeJson.set_string_array(text, key, values[key], after)
 		else:

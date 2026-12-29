@@ -40,7 +40,6 @@ PluginManager="*res://utilities/plugins/plugin_manager.gd"
 
 window/size/viewport_width=640
 window/size/viewport_height=480
-window/size/always_on_top=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=6

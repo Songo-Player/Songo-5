@@ -190,7 +190,6 @@ func update_theme_options_ui():
 		"description": theme_info.get("description", ""),
 		"preview": tex,
 		"tags": theme_info.get("tags", []),
-		"ai_usage": theme_info.get("ai_usage"),
 		"status": "This is the theme you're using." if in_use else "",
 		"status_kind": "good",
 		"action": "Apply",

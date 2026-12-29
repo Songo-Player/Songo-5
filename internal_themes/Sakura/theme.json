@@ -3,7 +3,6 @@
 	"version": "0.9",
 	"author": "Beck",
 	"co_authors": ["SongoDev"],
-	"ai_usage": 0,
 	"description": "Similar layout to Songo Classic with a chill animated pixel background",
 	"components": {
 		"background_root": "background_root/background_root.tscn",

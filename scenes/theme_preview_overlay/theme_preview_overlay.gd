@@ -3,10 +3,9 @@ extends MarginContainer
 ## A full-screen look at one theme, shown over the UI the way the song info
 ## panel is: the theme's name, with the arrows over an action button (Apply,
 ## Download...) in the top right. Below, the preview takes the left half; the
-## right half lists its co-authors after "Co-authors:", its download count and
-## AI usage (each beside an icon), its tags under "Theme Tags:", then a status
-## line. The description
-## runs along the bottom in a scrolling carousel label.
+## right half lists its co-authors after "Co-authors:", its download count
+## (beside an icon), its tags under "Theme Tags:", then a status line. The
+## description runs along the bottom in a scrolling carousel label.
 ##
 ## It only displays; whoever opens it decides what's shown and what the
 ## buttons do:
@@ -106,7 +105,6 @@ func is_open() -> bool:
 ##   preview: a Texture2D
 ##   description
 ##   downloads: how many times it's been downloaded; left out, there's no line
-##   ai_usage: 0 to 5, or null when the theme doesn't say
 ##   tags: shown as chips under "Theme Tags"
 ##   status: a line under the chips; status_kind is "info", "good",
 ##       "notice" or "bad" for its color
@@ -138,11 +136,6 @@ func display(info: Dictionary) -> void:
 	if %DownloadsRow.visible:
 		var count := int(downloads)
 		%DownloadsLabel.text = "Downloaded %s %s" % [_group_digits(count), "time" if count == 1 else "times"]
-	var ai_usage = info.get("ai_usage")
-	if typeof(ai_usage) in [TYPE_INT, TYPE_FLOAT] and ai_usage >= 0:
-		%AiLabel.text = "AI usage %d out of 5" % int(ai_usage)
-	else:
-		%AiLabel.text = "AI usage not stated"
 
 	var tags: Array = info.get("tags", [])
 	for child in %TagChips.get_children():

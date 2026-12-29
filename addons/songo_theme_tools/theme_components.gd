@@ -164,7 +164,7 @@ func create(component: String, json_text: String) -> String:
 
 	var after := ""
 	var data := ThemeJson.parse(json_text)
-	for candidate in ["description", "ai_usage", "co_authors", "author", "version", "name"]:
+	for candidate in ["description", "co_authors", "author", "version", "name"]:
 		if data.has(candidate):
 			after = candidate
 			break

@@ -26,6 +26,9 @@ static func set_string_array(text: String, key: String, values: PackedStringArra
 		items.append(JSON.stringify(value))
 	return _set_value(text, key, "[%s]" % ", ".join(items), after_key)
 
+static func set_bool(text: String, key: String, value: bool, after_key := "") -> String:
+	return _set_value(text, key, "true" if value else "false", after_key)
+
 static func set_int(text: String, key: String, value: int, after_key := "") -> String:
 	return _set_value(text, key, str(value), after_key)
 

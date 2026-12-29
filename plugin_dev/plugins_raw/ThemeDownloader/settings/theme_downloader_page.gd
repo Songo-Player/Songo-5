@@ -103,7 +103,6 @@ func _show_theme() -> void:
 		"preview": plugin.get_preview(_shown_id),
 		"downloads": entry.get("downloads"),
 		"tags": tags if typeof(tags) == TYPE_ARRAY else [],
-		"ai_usage": entry.get("ai_usage"),
 		"can_navigate": plugin.catalog.size() > 1,
 	})
 	_update_action()

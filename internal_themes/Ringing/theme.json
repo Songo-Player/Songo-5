@@ -3,7 +3,6 @@
 	"version": "0.3",
 	"author": "Spoon",
 	"co_authors": ["SongoDev"],
-	"ai_usage": 0,
 	"description": "A bubbly colorful interface that makes you forget the pain",
 	"components": {
 		"main_song_view": "main_song_view/main_song_view.tscn",

@@ -83,6 +83,8 @@ func _on_catalog_completed(result: int, code: int, _headers, body: PackedByteArr
 	for entry in data["themes"]:
 		# Built-in themes are listed too, but there's nothing to download.
 		if typeof(entry) != TYPE_DICTIONARY or entry.get("builtin", false): continue
+		# Exiled themes are left out of themes.json already; skip any that slip in.
+		if entry.get("exiled", false) == true: continue
 		if not _is_valid_id(str(entry.get("id", ""))) or not entry.get("download"): continue
 		catalog.append(entry)
 	_apply_counts()
