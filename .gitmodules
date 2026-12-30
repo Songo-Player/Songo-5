@@ -1,3 +1,6 @@
 [submodule "theme_dev"]
 	path = theme_dev
 	url = git@github.com:Songo-Player/Songo-5-Themes.git
+[submodule "plugin_dev"]
+	path = plugin_dev
+	url = git@github.com:Songo-Player/Songo-5-Plugins.git
